@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "local",
+  "description": "Controles da prateleira local",
+  "windows": ["shelf", "quick"],
+  "permissions": ["core:event:default", "core:window:allow-start-dragging"]
+}

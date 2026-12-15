@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drag n drop</title>
+  <link rel="stylesheet" href="shelf.css">
+  <script type="module" src="shelf.js"></script>
+</head>
+<body>
+  <main class="shelf" aria-labelledby="title">
+    <header class="toolbar" data-tauri-drag-region>
+      <div class="heading" data-tauri-drag-region>
+        <h1 id="title" data-tauri-drag-region>Drag n drop</h1>
+        <span id="count" data-tauri-drag-region>0 itens</span>
+      </div>
+      <div class="window-actions">
+        <button class="icon-button" id="options" type="button" aria-label="Configurações" aria-expanded="false" aria-controls="settings" title="Configurações">
+          <span class="dots" aria-hidden="true"></span>
+        </button>
+        <button class="icon-button" id="hide" type="button" aria-label="Ocultar" title="Ocultar">
+          <span class="minus" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+    <div id="settings" class="settings" hidden>
+      <label class="setting"><input id="auto-show" type="checkbox" checked> Mostrar ao arrastar</label>
+      <div class="shortcut"><span>Abrir a prateleira</span><kbd>Ctrl Alt Espaço</kbd></div>
+    </div>
+    <div class="collection" id="collection">
+      <div class="empty" id="empty">Solte seus itens aqui</div>
+      <div class="items" id="items" role="listbox" aria-label="Itens da prateleira" aria-multiselectable="true" hidden></div>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+    <footer class="actions">
+      <button class="primary" id="export" type="button" disabled>Arrastar todos</button>
+      <div class="manage">
+        <button class="secondary" id="remove" type="button" disabled>Remover</button>
+        <button class="secondary" id="clear" type="button" disabled>Limpar</button>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
